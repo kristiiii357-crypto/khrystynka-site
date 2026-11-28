@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Мінімаркет Христинка</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif;
+
+    background: #fff8f1;
+    color: #432b29;
+
+    min-height: 100vh;
+    padding: 35px 20px 45px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* LOGO */
+.avatar {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 5px solid white;
+
+    background: #c92335;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 5px 20px rgba(105, 40, 35, 0.12);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* TITLE */
+
+h1 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #a92532;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #806d63;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* WORKING HOURS */
+
+.hours-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #f2e4d9;
+    border-radius: 20px;
+
+    padding: 17px 18px;
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 5px 18px rgba(90, 50, 35, 0.05);
+}
+
+.hours-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.hours-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+
+    background: #fff0e6;
+    color: #b52e3a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hours-label {
+    font-size: 12px;
+    color: #99857a;
+    margin-bottom: 4px;
+}
+
+.hours-time {
+    font-size: 17px;
+    font-weight: 750;
+    color: #432b29;
+}
+
+.open-status {
+    font-size: 11px;
+    font-weight: 700;
+    color: #49875b;
+    background: #eaf5eb;
+    border-radius: 20px;
+    padding: 7px 10px;
+    white-space: nowrap;
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    width: 100%;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 750;
+    color: #593b35;
+    margin-bottom: 13px;
+}
+
+/* SOCIAL LINKS */
+
+.menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item {
+    width: 100%;
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 11px 17px;
+
+    border-radius: 18px;
+    border: 1px solid #f0e2d8;
+
+    background: #ffffff;
+    color: #49312d;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow: 0 4px 14px rgba(90, 50, 35, 0.045);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(90, 50, 35, 0.1);
+}
+
+.circle-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 14px;
+    background: #fff0e8;
+    color: #b42b38;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* PROMOTIONS */
+
+.promo {
+    width: 100%;
+    margin-top: 24px;
+
+    background: linear-gradient(135deg, #b32635, #d94b4e);
+
+    color: white;
+    border-radius: 21px;
+
+    padding: 20px;
+    text-align: left;
+
+    text-decoration: none;
+    display: block;
+
+    box-shadow: 0 7px 20px rgba(160, 40, 50, 0.16);
+
+    transition: transform 0.2s ease;
+}
+
+.promo:hover {
+    transform: translateY(-2px);
+}
+
+.promo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+}
+
+.promo-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+.promo h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.promo p {
+    font-size: 13px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.promo-arrow {
+    font-size: 25px;
+    font-weight: 400;
+}
+
+/* CONTACT BUTTONS */
+
+.contact-title {
+    margin-top: 27px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #806d63;
+    font-weight: 650;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+}
+
+.contact-btn {
+    width: 54px;
+    height: 54px;
+
+    border-radius: 17px;
+    background: #ffffff;
+    border: 1px solid #f0e2d8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #a92b36;
+    text-decoration: none;
+
+    box-shadow: 0 4px 13px rgba(90, 50, 35, 0.06);
+
+    transition: transform 0.2s ease;
+}
+
+.contact-btn:hover {
+    transform: scale(1.07);
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 29px;
+    font-size: 12px;
+    color: #a18c80;
+    line-height: 1.7;
+}
+
+.footer strong {
+    color: #a92b36;
+}
+
+@media (max-width: 380px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    .open-status {
+        font-size: 10px;
+        padding: 6px 7px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <!-- LOGO -->
+
+    <div class="avatar">
+        <img src="logo.jpg"
+             alt="Христинка"
+             onerror="this.remove(); this.parentElement.textContent='ХРИСТИНКА';">
+    </div>
+
+    <!-- TITLE -->
+
+    <h1>Мінімаркет Христинка ❤️</h1>
+
+    <p class="subtitle">
+        Все необхідне поруч!
+        <br>
+        Раді бачити вас у нашому магазині
+    </p>
+
+    <!-- WORKING HOURS -->
+
+    <div class="hours-card">
+
+        <div class="hours-left">
+
+            <div class="hours-icon">
+                <svg viewBox="0 0 24 24" width="23" height="23"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+
+            <div>
+                <div class="hours-label">Графік роботи</div>
+                <div class="hours-time">08:00 – 22:00</div>
+            </div>
+
+        </div>
+
+        <div class="open-status">
+            Щодня
+        </div>
+
+    </div>
+
+    <!-- SOCIAL NETWORKS -->
+
+    <div class="section-title">
+        Ми в соціальних мережах
+    </div>
+
+    <div class="menu">
+
+        <!-- INSTAGRAM -->
+
+        <a class="item" href="https://www.instagram.com/minimarket.khrystynka"
+           target="_blank" rel="noopener">
+
+            <span class="circle-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="1"/>
+                </svg>
+            </span>
+
+            Instagram
+        </a>
+
+        <!-- TIKTOK -->
+
+        <a class="item" href="https://www.tiktok.com/@minimarket_khrystynka?_r=1&_t=ZS-9Bn034bpsHP"
+           target="_blank" rel="noopener">
+
+            <span class="circle-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22"
+                     fill="currentColor">
+                    <path d="M19.59 6.69a4.79 4.79 0 0 1-3.77-3.77V2
+                    h-3.44v13.67a2.89 2.89 0 0 1-2.89 2.89
+                    2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89
+                    c.31 0 .61.05.89.14V9.42a6.32 6.32 0 0 0-.89-.06
+                    A6.32 6.32 0 0 0 3.18 15.68 6.32 6.32 0 0 0 9.5 22
+                    a6.32 6.32 0 0 0 6.32-6.32V8.72
+                    a8.22 8.22 0 0 0 4.77 1.52V6.8
+                    a4.79 4.79 0 0 1-1-.11z"/>
+                </svg>
+            </span>
+
+            TikTok
+        </a>
+
+        <!-- TELEGRAM -->
+
+        <a class="item" href="https://t.me/+HJ10EL79p-xkZjdi"
+           target="_blank" rel="noopener">
+
+            <span class="circle-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22"
+                     fill="currentColor">
+                    <path d="M21.4 3.4 2.8 10.6c-1.3.5-1.3 1.3-.2 1.7
+                    l4.7 1.5 1.8 5.7c.2.6.4.8.8.8.3 0 .6-.2.9-.5
+                    l2.7-2.6 5.6 4.1c1 .6 1.7.3 2-.9l3.2-15.3
+                    c.3-1.4-.5-2-1.7-1.7zM9 13.5l9.2-7.2
+                    c.5-.4 1-.2.6.3l-7.6 8.6-.3 3.7L9 13.5z"/>
+                </svg>
+            </span>
+
+            Telegram
+        </a>
+
+    </div>
+
+    <!-- PROMOTIONS -->
+
+    <div class="promo">
+
+        <div class="promo-top">
+            <span class="promo-label">НЕ ПРОПУСТІТЬ</span>
+        </div>
+
+        <h2>Акції та новинки ✨</h2>
+
+        <p>
+            Дізнавайтеся першими про нові надходження,
+            цікаві пропозиції та смаколики!
+        </p>
+
+    </div>
+
+    <!-- CONTACT -->
+
+    <div class="contact-title">
+        Будемо раді вас бачити!
+    </div>
+
+    <div class="contact-buttons">
+
+        <!-- PHONE -->
+
+        <a class="contact-btn"
+           href="tel:+380672938841"
+           title="Зателефонувати">
+
+            <svg viewBox="0 0 24 24" width="25" height="25"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                19.79 19.79 0 0 1-8.63-3.07
+                19.5 19.5 0 0 1-6-6
+                19.79 19.79 0 0 1-3.07-8.67
+                A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72
+                c.12.9.34 1.79.65 2.65
+                a2 2 0 0 1-.45 2.11L8.09 9.7
+                a16 16 0 0 0 6.21 6.21l1.22-1.22
+                a2 2 0 0 1 2.11-.45c.86.31 1.75.53 2.65.65
+                A2 2 0 0 1 22 16.92z"/>
+            </svg>
+
+        </a>
+
+        <!-- LOCATION -->
+
+        <a class="contact-btn"
+           href="https://www.google.com/maps/search/?api=1&query=Євгена+Коновальця+28+Старе+Рудно"
+           target="_blank"
+           rel="noopener"
+           title="Знайти нас">
+
+            <svg viewBox="0 0 24 24" width="25" height="25"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10
+                a8 8 0 1 1 16 0z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        <strong>Мінімаркет Христинка</strong>
+        <br>
+        Старе Рудно, вул. Євгена Коновальця, 28
+        <br>
+        З любов'ю до наших покупців ❤️
+    </div>
+
+</div>
+
+</body>
+</html>
